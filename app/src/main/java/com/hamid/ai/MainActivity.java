@@ -111,7 +111,7 @@ public class MainActivity extends Activity {
                 history.put(assistant);
                 c.disconnect();
             } catch(Exception e) {
-                answer = "সংযোগ পাওয়া যায়নি। Termux-এর llama-server চালু আছে কি না দেখুন।";
+                answer = "ERROR: " + e.toString();
             }
             final String reply = answer;
             runOnUiThread(() -> addMessage("HAMID AI",reply));
