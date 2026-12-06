@@ -71,11 +71,36 @@ public class MainActivity extends Activity {
         scroll.post(() -> scroll.fullScroll(ScrollView.FOCUS_DOWN));
     }
 
+    String quickReply(String question) {
+        String q = question.trim().toLowerCase();
+
+        if (q.contains("সালাম") || q.contains("আসসালামু"))
+            return "ওয়ালাইকুম আসসালাম! আপনাকে কীভাবে সাহায্য করতে পারি?";
+        if (q.equals("hi") || q.equals("hello") || q.contains("হ্যালো"))
+            return "হ্যালো! আমি HAMID AI। কী জানতে চান?";
+        if (q.contains("কেমন আছ"))
+            return "আমি ভালো আছি! আপনার কাজে সাহায্য করতে প্রস্তুত।";
+        if (q.contains("ধন্যবাদ") || q.contains("thank"))
+            return "আপনাকে স্বাগতম! আরও কিছু জানতে চাইলে বলুন।";
+        if (q.contains("তুমি কে") || q.contains("তোমার নাম"))
+            return "আমি HAMID AI। বাংলা ও ইংরেজিতে আপনাকে সাহায্য করার জন্য তৈরি।";
+        if (q.contains("সাহায্য") || q.equals("help"))
+            return "আমি সাধারণ প্রশ্ন, হিসাব ও তথ্য দিয়ে সাহায্য করতে পারি। কঠিন প্রশ্নের জন্য Local AI ব্যবহার করি।";
+        if (q.contains("বিদায়") || q.equals("bye"))
+            return "আবার কথা হবে। ভালো থাকবেন!";
+        return null;
+    }
+
     void sendMessage() {
         String question = input.getText().toString().trim();
         if(question.isEmpty()) return;
         input.setText("");
         addMessage("আপনি",question);
+        String instant = quickReply(question);
+        if (instant != null) {
+            addMessage("HAMID AI",instant);
+            return;
+        }
         try {
             JSONObject user = new JSONObject();
             user.put("role","user");
